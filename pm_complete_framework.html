@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM AI Automation — Complete Framework</title>
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #161c2e;
+    --border: #1e2a42;
+    --accent: #3b82f6;
+    --accent2: #6366f1;
+    --accent3: #10b981;
+    --human: #f59e0b;
+    --ai: #3b82f6;
+    --collab: #8b5cf6;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --soft: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,13,20,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex; align-items: center; gap: 0; flex-wrap: wrap;
+  }
+  .nav-brand {
+    font-weight: 700; font-size: 13px; letter-spacing: 0.05em;
+    color: var(--accent); padding: 14px 20px 14px 0;
+    border-right: 1px solid var(--border); margin-right: 8px;
+    text-transform: uppercase;
+  }
+  nav a {
+    color: var(--soft); text-decoration: none; font-size: 12px;
+    padding: 14px 12px; transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+  nav a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    padding: 80px 48px 64px;
+    background: linear-gradient(135deg, #0a0d14 0%, #0f1628 50%, #0a0d14 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -40%; left: -10%;
+    width: 60%; height: 120%;
+    background: radial-gradient(ellipse, rgba(59,130,246,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800; line-height: 1.1;
+    background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 20px; max-width: 800px;
+  }
+  .hero p {
+    color: var(--soft); font-size: 15px; max-width: 680px; line-height: 1.7;
+    margin-bottom: 48px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px; max-width: 860px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px 16px;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent);
+  }
+  .stat-num {
+    font-size: 28px; font-weight: 800;
+    color: var(--accent); line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 11px; color: var(--soft);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  /* FLOW */
+  .flow-section {
+    padding: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; margin-bottom: 12px;
+  }
+  .flow-label { font-size: 13px; color: var(--soft); margin-bottom: 20px; }
+  .flow-row {
+    display: flex; align-items: center; gap: 0;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .flow-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 18px;
+    font-size: 12px;
+  }
+  .flow-step strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 2px; }
+  .flow-step span { color: var(--muted); font-size: 11px; }
+  .flow-arrow {
+    color: var(--accent); font-size: 18px; font-weight: 300;
+    padding: 0 4px;
+  }
+
+  /* SECTIONS */
+  .main-section {
+    padding: 64px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex; align-items: flex-start;
+    gap: 20px; margin-bottom: 32px;
+  }
+  .section-num {
+    font-size: 11px; color: var(--accent); font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 4px; padding: 4px 8px;
+    white-space: nowrap; margin-top: 4px;
+  }
+  .section-header h2 {
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 700; color: var(--text); line-height: 1.2;
+  }
+  .section-header p {
+    color: var(--soft); font-size: 14px; margin-top: 6px;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--soft);
+  }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+
+  /* ACCORDION */
+  .accordion { margin-bottom: 8px; border-radius: 10px; overflow: hidden; }
+  .accordion-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px; cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: background 0.2s, border-color 0.2s;
+    user-select: none;
+  }
+  .accordion-header:hover { background: var(--surface2); border-color: var(--accent); }
+  .accordion-num {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: rgba(59,130,246,0.15);
+    color: var(--accent); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .accordion-title {
+    flex: 1;
+  }
+  .accordion-title strong { display: block; font-size: 14px; color: var(--text); }
+  .accordion-title span { font-size: 12px; color: var(--muted); }
+  .accordion-chevron {
+    color: var(--muted); transition: transform 0.3s; font-size: 16px;
+  }
+  .accordion.open .accordion-chevron { transform: rotate(180deg); }
+  .accordion-body {
+    display: none;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+  }
+  .accordion.open .accordion-header { border-radius: 10px 10px 0 0; }
+  .accordion.open .accordion-body { display: block; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead tr { background: rgba(30,42,66,0.8); }
+  thead th {
+    padding: 12px 16px;
+    text-align: left; font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--border); font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid rgba(30,42,66,0.5); }
+  tbody tr:hover { background: rgba(59,130,246,0.04); }
+  tbody td { padding: 12px 16px; vertical-align: top; color: var(--soft); }
+  tbody td:first-child { color: var(--text); font-weight: 500; }
+
+  /* BADGE */
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .badge-human { background: rgba(245,158,11,0.15); color: var(--human); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-ai { background: rgba(59,130,246,0.15); color: var(--ai); border: 1px solid rgba(59,130,246,0.3); }
+  .badge-collab { background: rgba(139,92,246,0.15); color: var(--collab); border: 1px solid rgba(139,92,246,0.3); }
+
+  /* AGENT CARDS */
+  .agents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px; margin-top: 24px;
+  }
+  .agent-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .agent-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .agent-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .agent-badge {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(59,130,246,0.15);
+    color: var(--accent); font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .agent-card h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .agent-card p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+  .agent-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .agent-tag {
+    font-size: 10px; padding: 3px 8px; border-radius: 4px;
+    background: rgba(30,42,66,0.8); color: var(--soft);
+    border: 1px solid var(--border); font-weight: 500;
+  }
+  .autonomy-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; padding: 3px 8px; border-radius: 20px;
+    margin-top: 12px;
+  }
+  .auto-full { background: rgba(16,185,129,0.15); color: var(--accent3); border: 1px solid rgba(16,185,129,0.3); }
+  .auto-guarded { background: rgba(245,158,11,0.15); color: var(--human); border: 1px solid rgba(245,158,11,0.3); }
+  .auto-human { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+
+  /* ARCH LAYERS */
+  .arch-layers { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+  .arch-layer {
+    border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden;
+  }
+  .arch-layer-header {
+    background: var(--surface);
+    padding: 12px 20px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .layer-num {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    background: rgba(59,130,246,0.1); border-radius: 4px;
+    padding: 3px 7px;
+  }
+  .arch-layer-header strong { font-size: 13px; color: var(--text); }
+  .arch-layer-body {
+    background: var(--surface2);
+    padding: 16px 20px;
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .arch-node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 12px;
+  }
+  .arch-node strong { display: block; color: var(--text); font-size: 12px; margin-bottom: 3px; }
+  .arch-node span { color: var(--muted); font-size: 11px; }
+  .arch-arrow {
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 20px; padding: 4px 0;
+  }
+
+  /* WORKFLOW STEPS */
+  .workflow-steps {
+    display: flex; flex-direction: column; gap: 0;
+    position: relative; margin-top: 20px;
+  }
+  .workflow-step {
+    display: flex; gap: 20px; padding: 20px 0;
+    position: relative;
+  }
+  .workflow-step:not(:last-child)::after {
+    content: '';
+    position: absolute; left: 18px; top: 48px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .step-circle {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: rgba(59,130,246,0.1);
+    color: var(--accent); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .step-circle.human-step {
+    border-color: var(--human); background: rgba(245,158,11,0.1); color: var(--human);
+  }
+  .step-content { flex: 1; }
+  .step-content h4 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .step-content p { font-size: 12px; color: var(--soft); line-height: 1.6; }
+
+  /* GUARDRAILS */
+  .guardrails-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px; margin-top: 24px;
+  }
+  .guardrail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px;
+  }
+  .guardrail-card h4 {
+    font-size: 13px; font-weight: 700; color: var(--text);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .guardrail-card h4::before {
+    content: '⚡';
+    font-size: 14px;
+  }
+  .guardrail-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* DATA FLOW TABLE */
+  .data-flow-wrap { overflow-x: auto; margin-top: 24px; }
+
+  /* TOOLS GRID */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px; margin-top: 24px;
+  }
+  .tool-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .tool-category {
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); background: rgba(59,130,246,0.1);
+    border-radius: 3px; padding: 2px 6px; font-weight: 700;
+    white-space: nowrap; margin-top: 2px;
+  }
+  .tool-info strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 3px; }
+  .tool-info p { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  /* UTILITY */
+  .impact-high { color: var(--accent3); font-weight: 600; font-size: 12px; }
+  .impact-med { color: var(--human); font-weight: 600; font-size: 12px; }
+
+  @media (max-width: 768px) {
+    .hero, .main-section, .flow-section { padding: 32px 20px; }
+    nav { padding: 0 16px; }
+    footer { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">PM AI Framework</div>
+  <a href="#matrix">Variable Matrix</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#agents">Agents</a>
+  <a href="#dataflow">Data Flow</a>
+  <a href="#workflows">Workflows</a>
+  <a href="#tools">Tools</a>
+  <a href="#guardrails">Guardrails</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">AI Automation for Performance Marketing</div>
+  <h1>Complete Framework — Autonomous Campaign Management</h1>
+  <p>A unified playbook for autonomous campaign management, AI creative generation, and performance optimization across Google, Meta, and Affiliates. Built on 38 mapped variables, 8 specialized agents, a 2-hour data loop, and two mandatory human approval gates on all AI-generated assets.</p>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">38</div><div class="stat-label">Variables across 8 marketing functions</div></div>
+    <div class="stat-card"><div class="stat-num">8</div><div class="stat-label">AI agents covering full campaign lifecycle</div></div>
+    <div class="stat-card"><div class="stat-num">2 hrs</div><div class="stat-label">Continuous data refresh & optimization</div></div>
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Channels: Google · Meta · Affiliates</div></div>
+    <div class="stat-card"><div class="stat-num">2 gates</div><div class="stat-label">Human approval on all AI-generated creative</div></div>
+    <div class="stat-card"><div class="stat-num">~10 min</div><div class="stat-label">Daily human review time to govern system</div></div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow-section">
+  <div class="section-label">How the framework flows end-to-end</div>
+  <div class="flow-row">
+    <div class="flow-step"><strong>Human Inputs</strong><span>Goals · budget · brief · config</span></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><strong>Variable Control Matrix</strong><span>38 variables · human vs. AI ownership</span></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><strong>AI Agent Mesh</strong><span>8 agents · 2-hr cycles · guardrails</span></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><strong>Platform Execution</strong><span>Google · Meta · Affiliates APIs</span></div>
+    <div class="flow-arrow">›</div>
+    <div class="flow-step"><strong>Feedback Loop</strong><span>Outcomes → DataBricks → improve agents</span></div>
+  </div>
+</section>
+
+<!-- SECTION 1: MATRIX -->
+<section class="main-section" id="matrix">
+  <div class="section-header">
+    <div class="section-num">Section 1</div>
+    <div>
+      <h2>Marketing Variable Control Matrix</h2>
+      <p>38 variables across 8 performance marketing functions — defining who controls each and how</p>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--human)"></div> Human</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--ai)"></div> AI Agent</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--collab)"></div> Collaborative</div>
+    <div style="font-size:12px;color:var(--muted);margin-left:8px;">Click any function row to expand</div>
+  </div>
+
+  <!-- Audience -->
+  <div class="accordion" id="acc1">
+    <div class="accordion-header" onclick="toggleAcc('acc1')">
+      <div class="accordion-num">1</div>
+      <div class="accordion-title">
+        <strong>Audience & Targeting</strong>
+        <span>Who sees your ads</span>
+      </div>
+      <div class="accordion-chevron">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variable</th><th>Controller</th><th>What it controls</th><th>Human does</th><th>AI Agent does</th><th>Impact</th></tr></thead>
+          <tbody>
+            <tr><td>Audience segments & lookalikes</td><td><span class="badge badge-human">👤 Human</span></td><td>Core targeting pools — demographics, interests, intent, and lookalike seeds</td><td>Defines ICP segments; uploads high-LTV seed lists</td><td>Monitors segment saturation; schedules CRM sync refreshes</td><td class="impact-high">↑↑ CPA, ROAS</td></tr>
+            <tr><td>Audience expansion (Advantage+)</td><td><span class="badge badge-ai">🤖 AI Agent</span></td><td>Platform AI broadens targeting dynamically beyond manual signals</td><td>Enables/disables; sets hard exclusions</td><td>Expands per auction; alerts if CPA degrades >20%</td><td class="impact-med">↑ Reach & volume</td></tr>
+            <tr><td>Exclusion lists</td><td><span class="badge badge-collab">🔀 Collaborative</span></td><td>Suppresses converters, brand blocklists, and competitor sets</td><td>Defines exclusion categories; approves non-standard additions</td><td>Auto-syncs recent converters from CRM; monitors coverage gaps</td><td class="impact-med">↓ CPA waste</td></tr>
+            <tr><td>Geo targeting</td><td><span class="badge badge-human">👤 Human</span></td><td>Included/excluded regions based on business footprint</td><td>Sets regions and exclusions per delivery capability</td><td>Flags underperforming geos above spend threshold for review</td><td class="impact-med">↑ Relevance, ↓ waste</td></tr>
+            <tr><td>Segment bid modifiers</td><td><span class="badge badge-ai">🤖 AI Agent</span></td><td>Bid multipliers by device, hour, and day applied to base bid</td><td>Sets max multiplier guardrails (e.g. ±50%)</td><td>Applies modifiers every 2 hrs from live CVR data; rolls back on CPA spike</td><td class="impact-high">↓ CPA by segment</td></tr>
+            <tr><td>Frequency caps</td><td><span class="badge badge-ai">🤖 AI Agent</span></td><td>Max impressions per user per time window</td><td>Sets maximum acceptable frequency ceiling</td><td>Adjusts dynamically on CTR trend; alerts on fatigue without CVR gain</td><td class="impact-med">↓ Fatigue & CPC</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Creative -->
+  <div class="accordion" id="acc2">
+    <div class="accordion-header" onclick="toggleAcc('acc2')">
+      <div class="accordion-num">2</div>
+      <div class="accordion-title">
+        <strong>Creative & Messaging</strong>
+        <span>What the ad says and shows</span>
+      </div>
+      <div class="accordion-chevron">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variable</th><th>Controller</th><th>What it controls</th><th>Human does</th><th>AI Agent does</th><th>Impact</th></tr></thead>
+          <tbody>
+            <tr><td>Ad copy (headline & body)</td><td><span class="badge badge-collab">🔀 Collaborative</span></td><td>All text variants — hook, value prop, CTA copy</td><td>Provides direction & templates; approves before scaling</td><td>Generates audience-specific variations from performance data</td><td class="impact-high">↑↑ CTR, CVR</td></tr>
+            <tr><td>Offer / incentive</td><td><span class="badge badge-human">👤 Human</span></td><td>Discount depth, free trial, urgency signal in ad and page</td><td>Decides offer mechanics; gets margin and legal sign-off</td><td>Monitors offer vs. non-offer CVR lift; alerts on fatigue or expiry</td><td class="impact-high">↑↑ CVR</td></tr>
+            <tr><td>Image creative & messaging</td><td><span class="badge badge-human">👤 Human</span></td><td>Visual concept, scene, text overlays, and CTA on static image ads</td><td>Briefs and approves concept and on-image copy</td><td>Pre-scores via Pencil AI; flags high text density and message mismatch</td><td class="impact-high">↑↑ CTR, ROAS</td></tr>
+            <tr><td>Image asset management</td><td><span class="badge badge-ai">🤖 AI Agent</span></td><td>Format/ratio coverage, variant rotation, winner promotion</td><td>Supplies master assets; approves large budget concentration</td><td>Auto-crops for placements; rotates variants; promotes winner</td><td class="impact-med">↑ CTR, ↓ waste</td></tr>
+            <tr><td>Video creative direction</td><td><span class="badge badge-human">👤 Human</span></td><td>Hook (0–3s), narrative arc, and cut length per placement</td><td>Scripts hook; approves length per placement</td><td>Measures 3-sec view rate and completion; recommends cut length</td><td class="impact-high">↑↑ VTR, CVR</td></tr>
+            <tr><td>Creative performance scoring</td><td><span class="badge badge-ai">🤖 AI Agent</span></td><td>Pre-launch CTR/CVR prediction to validate creative before spend</td><td>Reviews score; decides to proceed, revise, or cancel</td><td>Runs Pencil AI scoring; benchmarks vs. account history</td><td class="impact-med">↓ Test waste</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bidding -->
+  <div class="accordion" id="acc3">
+    <div class="accordion-header" onclick="toggleAcc('acc3')">
+      <div class="accordion-num">3</div>
+      <div class="accordion-title">
+        <strong>Bidding & Budget</strong>
+        <span>How much you spend and where</span>
+      </div>
+      <div class="accordion-chevron">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variable</th><th>Controller</th><th>What it controls</th><th>Human does</th><th>AI Agent does</th><th>Impact</th></tr></thead>
+          <tbody>
+            <tr><td>Bid strategy type</td><td><span class="badge badge-human">👤 Human</span></td><td>tCPA / tROAS / Maximise conversions / Manual CPC</td><td>Selects strategy based on data maturity and objective</td><td>Alerts if conversion volume falls below minimum for strategy</td><td class="impact-high">↑↑ CPA, ROAS</td></tr>
+            <tr><td>tCPA / tROAS target value</td><td><span class="badge badge-collab">🔀 Collaborative</span></td><td>Numerical goal the platform bid algorithm optimises toward</td><td>Sets initial target from margin; approves changes outside ±15%</td><td>Recommends adjustments from 7-day trends; auto-applies within ±15%</td><td class="impact-high">↑↑ Goal alignment</td></tr>
+            <tr><td>Daily / lifetime budget</td><td><span class="badge badge-human">👤 Human</span></td><td>Spend ceiling per campaign; governs total volume and pacing</td><td>Sets and approves all budgets; manages monthly plan vs. pacing</td><td>Monitors pacing; alerts on early exhaustion or significant underspend</td><td class="impact-med">↑ Volume & pacing</td></tr>
+            <tr><td>Budget reallocation</td><td><span class="badge badge-collab">🔀 Collaborative</span></td><td>Shifting budget across campaigns toward highest-ROAS performers</td><td>Approves shifts >15% of any campaign's daily budget; sets floor budgets</td><td>Identifies top performers daily; auto-applies within ±15% guardrail</td><td class="impact-high">↑ Portfolio ROAS</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attribution -->
+  <div class="accordion" id="acc4">
+    <div class="accordion-header" onclick="toggleAcc('acc4')">
+      <div class="accordion-num">4</div>
+      <div class="accordion-title">
+        <strong>Attribution & Measurement</strong>
+        <span>What you count and how you credit it</span>
+      </div>
+      <div class="accordion-chevron">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variable</th><th>Controller</th><th>What it controls</th><th>Human does</th><th>AI Agent does</th><th>Impact</th></tr></thead>
+          <tbody>
+            <tr><td>Attribution model</td><td><span class="badge badge-human">👤 Human</span></td><td>Which touchpoint gets credit — determines which channel receives budget</td><td>Selects model based on buyer journey; defines which model governs budget</td><td>Compares performance across model scenarios; flags over-crediting</td><td class="impact-high">↑↑ Budget decisions</td></tr>
+            <tr><td>Conversion event & value definition</td><td><span class="badge badge-human">👤 Human</span></td><td>What counts as a conversion and its assigned value</td><td>Defines primary and micro events; decides static vs. dynamic value</td><td>Monitors event firing and deduplication; alerts on anomalies</td><td class="impact-high">↑↑ Optimisation signal</td></tr>
+            <tr><td>MMM model inputs</td><td><span class="badge badge-collab">🔀 Collaborative</span></td><td>Historical spend and conversion data fed into media mix modelling</td><td>Validates model inputs; interprets MMM output for allocation decisions</td><td>Extracts and formats spend/conversion data; schedules quarterly refresh</td><td class="impact-med">↑ Channel mix accuracy</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reporting -->
+  <div class="accordion" id="acc5">
+    <div class="accordion-header" onclick="toggleAcc('acc5')">
+      <div class="accordion-num">5</div>
+      <div class="accordion-title">
+        <strong>Reporting & Optimisation Cadence</strong>
+        <span>How fast you learn and act</span>
+      </div>
+      <div class="accordion-chevron">▼</div>
+    </div>
+    <div class="accordion-body">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Variable</th><th>Controller</th><th>What it controls</th><th>Human does</th><th>AI Agent does</th><th>Impact</th></tr></thead>
+          <tbody>
+            <tr><td>Automated monitoring & alerts</td><td><span class="badge badge-ai">🤖 AI Agent</span></td><td>KPI thresholds, anomaly detection, and bi-hourly report delivery</td><td>Defines alert thresholds and cadence policy; configures delivery routing</td><td>Polls APIs every 2 hrs; detects anomalies vs. baseline; delivers report with top 3 recommended actions</td><td class="impact-med">↓ Reaction lag</td></tr>
+            <tr><td>Optimisation review & guardrails</td><td><span class="badge badge-human">👤 Human</span></td><td>Agent action queue review, guardrail thresholds, and strategic cadence</td><td>Reviews action queue daily (10 min); approves or overrides; expands guardrails monthly</td><td>Generates prioritised action queue with confidence score and rollback plan</td><td class="impact-high">↑ Action quality & ROAS</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: ARCHITECTURE -->
+<section class="main-section" id="architecture">
+  <div class="section-header">
+    <div class="section-num">Section 2</div>
+    <div>
+      <h2>AI Agent Architecture</h2>
+      <p>Layered agent mesh — from human strategy input to autonomous platform execution</p>
+    </div>
+  </div>
+
+  <div class="arch-layers">
+    <div class="arch-layer">
+      <div class="arch-layer-header">
+        <div class="layer-num">Layer 1</div>
+        <strong>Human Strategy Inputs (one-time or infrequent)</strong>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><strong>Business Goals</strong><span>CPA / ROAS targets, revenue objectives</span></div>
+        <div class="arch-node"><strong>Budget Plan</strong><span>Channel allocation, monthly ceilings</span></div>
+        <div class="arch-node"><strong>Creative Brief</strong><span>Offer, brand guidelines, ICP definition</span></div>
+        <div class="arch-node"><strong>Campaign Structure</strong><span>Objective, type, audience seeds, LP URLs</span></div>
+        <div class="arch-node"><strong>Measurement Config</strong><span>Attribution model, conversion events, thresholds</span></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer">
+      <div class="arch-layer-header">
+        <div class="layer-num">Layer 2</div>
+        <strong>Orchestrator Agent (LangGraph + GPT-4o)</strong>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><strong>Master Orchestrator</strong><span>Routes tasks · manages priorities · enforces guardrails · escalates</span></div>
+        <div class="arch-node"><strong>Human Approval Queue</strong><span>Actions above autonomy threshold → Slack/email</span></div>
+        <div class="arch-node"><strong>Action Log & Rollback</strong><span>Every automated change stored with rollback instructions</span></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer">
+      <div class="arch-layer-header">
+        <div class="layer-num">Layer 3</div>
+        <strong>Specialized Subagents</strong>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><strong>Data Sync Agent</strong><span>Pulls from all platforms every 2 hrs</span></div>
+        <div class="arch-node"><strong>KPI Monitor Agent</strong><span>Anomaly detection & alert classification</span></div>
+        <div class="arch-node"><strong>Campaign Optimization Agent</strong><span>Bids, budgets, keywords, structure</span></div>
+        <div class="arch-node"><strong>Creative Intelligence Agent</strong><span>Scoring, rotation, fatigue detection</span></div>
+        <div class="arch-node"><strong>Creative Generation Sub-Agent</strong><span>AI video, audio & image generation</span></div>
+        <div class="arch-node"><strong>Audience Intelligence Agent</strong><span>Segment monitoring, CRM sync, exclusions</span></div>
+        <div class="arch-node"><strong>Reporting & Delivery Agent</strong><span>Assembly, summarization, delivery</span></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓↑</div>
+    <div class="arch-layer">
+      <div class="arch-layer-header">
+        <div class="layer-num">Layer 4</div>
+        <strong>Data Infrastructure</strong>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><strong>DataBricks — Bronze</strong><span>Raw API ingestion via Airbyte</span></div>
+        <div class="arch-node"><strong>DataBricks — Silver</strong><span>dbt transforms, normalized schema</span></div>
+        <div class="arch-node"><strong>DataBricks — Gold</strong><span>KPIs, aggregates, agent-ready datasets</span></div>
+        <div class="arch-node"><strong>Redis</strong><span>Agent state, memory, action queue</span></div>
+        <div class="arch-node"><strong>Audit Log (Delta Lake)</strong><span>All agent actions, outcomes, rollback records</span></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓↑</div>
+    <div class="arch-layer">
+      <div class="arch-layer-header">
+        <div class="layer-num">Layer 5</div>
+        <strong>Platform Connectors</strong>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><strong>Google Ads API v17</strong><span>Search, PMax, Display, Shopping</span></div>
+        <div class="arch-node"><strong>Meta Marketing API v20</strong><span>Advantage+, Standard, Catalog</span></div>
+        <div class="arch-node"><strong>Appsflyer (MMP)</strong><span>Mobile attribution, in-app events, LTV</span></div>
+        <div class="arch-node"><strong>Google Analytics 4</strong><span>Web sessions, funnel behavior, page CVR</span></div>
+        <div class="arch-node"><strong>DataBricks (internal)</strong><span>CRM, revenue, product catalog, LTV data</span></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer">
+      <div class="arch-layer-header">
+        <div class="layer-num">Layer 6</div>
+        <strong>Output Channels</strong>
+      </div>
+      <div class="arch-layer-body">
+        <div class="arch-node"><strong>WhatsApp Business API</strong><span>Bi-hourly alerts, critical escalations</span></div>
+        <div class="arch-node"><strong>Gmail API</strong><span>Daily/weekly performance reports</span></div>
+        <div class="arch-node"><strong>Looker Studio</strong><span>Live dashboard, always-on</span></div>
+        <div class="arch-node"><strong>Slack</strong><span>Approval queue, team notifications</span></div>
+        <div class="arch-node"><strong>Platform APIs</strong><span>Bid changes, budget shifts, creative rotations</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: AGENTS -->
+<section class="main-section" id="agents">
+  <div class="section-header">
+    <div class="section-num">Section 3</div>
+    <div>
+      <h2>Agent Registry</h2>
+      <p>8 agents covering the full campaign lifecycle — click any card to expand</p>
+    </div>
+  </div>
+  <div class="agents-grid">
+    <div class="agent-card" onclick="toggleAgentCard(this)">
+      <div class="agent-badge">O</div>
+      <h3>Orchestrator Agent</h3>
+      <p>Routes tasks · enforces guardrails · manages human escalation queue · holds shared state</p>
+      <div class="agent-tags">
+        <span class="agent-tag">LangGraph</span>
+        <span class="agent-tag">GPT-4o</span>
+        <span class="agent-tag">Redis</span>
+      </div>
+      <div class="autonomy-pill auto-guarded">⚡ Guarded Autonomy</div>
+      <div class="agent-detail" style="display:none;margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;">
+        <strong style="color:var(--text);display:block;margin-bottom:6px;">Escalation Logic</strong>
+        Confidence score &lt;0.75 → human queue. Action impact &gt;guardrail threshold → human queue. Campaign pause or new campaign → always human.
+        <br><br><strong style="color:var(--text);display:block;margin-bottom:6px;">Protocol</strong>
+        Publishes to Redis Pub/Sub channels. All messages in standard JSON envelope: {agent_id, action_type, payload, confidence, rollback_fn, timestamp}
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="toggleAgentCard(this)">
+      <div class="agent-badge">DS</div>
+      <h3>Data Sync Agent</h3>
+      <p>Ingests all platform data into DataBricks every 2 hrs</p>
+      <div class="agent-tags">
+        <span class="agent-tag">Airbyte</span>
+        <span class="agent-tag">dbt Core</span>
+        <span class="agent-tag">DataBricks</span>
+        <span class="agent-tag">Delta Lake</span>
+      </div>
+      <div class="autonomy-pill auto-full">✓ Fully Automated</div>
+      <div class="agent-detail" style="display:none;margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;">
+        <strong style="color:var(--text);display:block;margin-bottom:6px;">Schedule</strong>
+        Every 2 hours (performance) · Daily 2 AM (creative, audience, search terms) · Real-time via webhooks (Appsflyer)
+        <br><br><strong style="color:var(--text);display:block;margin-bottom:6px;">Key Output Tables</strong>
+        gold.campaign_performance · gold.creative_performance · gold.audience_performance · gold.funnel_steps · gold.attribution_view
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="toggleAgentCard(this)">
+      <div class="agent-badge">KM</div>
+      <h3>KPI Monitor Agent</h3>
+      <p>Detects anomalies · classifies severity · routes alerts every 2 hrs</p>
+      <div class="agent-tags">
+        <span class="agent-tag">GPT-4o</span>
+        <span class="agent-tag">Pandas / PySpark</span>
+        <span class="agent-tag">Z-score detection</span>
+      </div>
+      <div class="autonomy-pill auto-full">✓ Fully Automated</div>
+      <div class="agent-detail" style="display:none;margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;">
+        <strong style="color:var(--text);display:block;margin-bottom:6px;">Severity Tiers</strong>
+        CRITICAL (CPA >50% above target) → immediate WA alert + Orchestrator dispatch<br>WARNING (10–50% deviation) → next report cycle<br>INFO (&lt;10%) → daily digest only
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="toggleAgentCard(this)">
+      <div class="agent-badge">CO</div>
+      <h3>Campaign Optimization Agent</h3>
+      <p>Bids · budgets · keywords · audience modifiers — every 2-hr cycle</p>
+      <div class="agent-tags">
+        <span class="agent-tag">Google Ads API v17</span>
+        <span class="agent-tag">Meta API v20</span>
+        <span class="agent-tag">LangChain</span>
+      </div>
+      <div class="autonomy-pill auto-guarded">⚡ Guarded Autonomy</div>
+      <div class="agent-detail" style="display:none;margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;">
+        <strong style="color:var(--text);display:block;margin-bottom:6px;">Bid Logic</strong>
+        Reads live CVR by device/geo/hour → calculates optimal bid modifier → applies via APIs. Guardrail: ±20% per cycle. Auto-rolls back if CPA spikes >20% in next cycle.
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="toggleAgentCard(this)">
+      <div class="agent-badge">CI</div>
+      <h3>Creative Intelligence Agent</h3>
+      <p>Scoring · rotation · fatigue detection · brief generation</p>
+      <div class="agent-tags">
+        <span class="agent-tag">Pencil AI</span>
+        <span class="agent-tag">Thompson Sampling</span>
+        <span class="agent-tag">Bannerbear</span>
+      </div>
+      <div class="autonomy-pill auto-guarded">⚡ Guarded Autonomy</div>
+      <div class="agent-detail" style="display:none;margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;">
+        <strong style="color:var(--text);display:block;margin-bottom:6px;">Rotation Logic</strong>
+        Thompson Sampling distributes impressions across all variants. At 95% statistical confidence → promotes winner. No single variant exceeds 70% impression share before confidence is reached.
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="toggleAgentCard(this)">
+      <div class="agent-badge">CG</div>
+      <h3>Creative Generation Sub-Agent</h3>
+      <p>AI video generation · AI audio & voiceover · image generation</p>
+      <div class="agent-tags">
+        <span class="agent-tag">Runway ML Gen-4</span>
+        <span class="agent-tag">ElevenLabs</span>
+        <span class="agent-tag">HeyGen</span>
+        <span class="agent-tag">Suno AI</span>
+      </div>
+      <div class="autonomy-pill auto-human">🔒 Human Approval Required</div>
+      <div class="agent-detail" style="display:none;margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;">
+        <strong style="color:var(--text);display:block;margin-bottom:6px;">Two-Gate Approval</strong>
+        Gate 1: Creative brief approval before generation begins<br>Gate 2: Generated asset approval before platform upload<br>Nothing reaches any platform without explicit human APPROVE in Slack.
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="toggleAgentCard(this)">
+      <div class="agent-badge">AI</div>
+      <h3>Audience Intelligence Agent</h3>
+      <p>Segment monitoring · CRM sync · exclusion management</p>
+      <div class="agent-tags">
+        <span class="agent-tag">Google Customer Match</span>
+        <span class="agent-tag">Meta Custom Audiences</span>
+        <span class="agent-tag">DataBricks</span>
+      </div>
+      <div class="autonomy-pill auto-full">✓ Fully Automated</div>
+      <div class="agent-detail" style="display:none;margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;">
+        <strong style="color:var(--text);display:block;margin-bottom:6px;">CRM Sync</strong>
+        Reads DataBricks gold.crm_customers → generates Customer Match CSV → uploads to Google Ads and Meta Custom Audiences. Daily refresh for suppressions, weekly for lookalike seeds.
+      </div>
+    </div>
+
+    <div class="agent-card" onclick="toggleAgentCard(this)">
+      <div class="agent-badge">R</div>
+      <h3>Reporting & Delivery Agent</h3>
+      <p>Bi-hourly assembly · GPT-4o summarization · multi-channel delivery</p>
+      <div class="agent-tags">
+        <span class="agent-tag">GPT-4o</span>
+        <span class="agent-tag">WhatsApp API</span>
+        <span class="agent-tag">Gmail API</span>
+        <span class="agent-tag">Looker Studio</span>
+      </div>
+      <div class="autonomy-pill auto-full">✓ Fully Automated</div>
+      <div class="agent-detail" style="display:none;margin-top:16px;font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;">
+        <strong style="color:var(--text);display:block;margin-bottom:6px;">Cadence</strong>
+        Bi-hourly flash (WA + email) · Daily briefing 8 AM · Daily digest 6 PM · Weekly review Monday · Real-time CRITICAL alert (WA immediate, bypass cycle)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: DATA FLOW -->
+<section class="main-section" id="dataflow">
+  <div class="section-header">
+    <div class="section-num">Section 4</div>
+    <div>
+      <h2>Data Flow — Platform by Platform</h2>
+      <p>Inbound ingestion schedule, what data is pulled, which agent consumes it, and what action it enables</p>
+    </div>
+  </div>
+  <div class="data-flow-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Connector</th>
+          <th>Cadence</th>
+          <th>Key data pulled</th>
+          <th>Consuming agent</th>
+          <th>Action enabled</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Google Ads API v17</td>
+          <td>Airbyte + Google Ads Client Library</td>
+          <td>Every 2 hrs (perf) · Daily (search terms)</td>
+          <td>Campaign metrics: impressions, clicks, cost, conversions, ROAS, CPA, search term report</td>
+          <td>KPI Monitor · Campaign Opt. · Audience Intel.</td>
+          <td>Bid adjustments · budget reallocation · negative keyword additions</td>
+        </tr>
+        <tr>
+          <td>Meta Marketing API v20</td>
+          <td>Airbyte + Meta Business SDK</td>
+          <td>Every 2 hrs (perf) · Daily (creative, audience reach)</td>
+          <td>Ad set metrics: reach, frequency, CPM, CTR, CVR, ROAS, creative-level breakdown</td>
+          <td>KPI Monitor · Campaign Opt. · Creative Intel. · Audience Intel.</td>
+          <td>Creative rotation · fatigue detection · audience saturation alerts</td>
+        </tr>
+        <tr>
+          <td>Appsflyer (MMP)</td>
+          <td>Appsflyer Pull API + S3 export</td>
+          <td>Real-time postbacks · Pull API every 2 hrs</td>
+          <td>In-app events, attribution by channel/campaign, fraud signals, cohort data</td>
+          <td>KPI Monitor · Campaign Opt. · Reporting Agent</td>
+          <td>True mobile attribution ROAS · LTV-based bid modifiers · fraud detection</td>
+        </tr>
+        <tr>
+          <td>Google Analytics 4</td>
+          <td>Airbyte GA4 connector + GA4 Data API</td>
+          <td>Every 2 hrs</td>
+          <td>Session behavior, page CVR, funnel step completion, landing page performance</td>
+          <td>KPI Monitor · Reporting Agent</td>
+          <td>Landing page CVR monitoring · funnel drop-off detection · page speed alerting</td>
+        </tr>
+        <tr>
+          <td>DataBricks (internal)</td>
+          <td>Direct DataBricks API (internal cluster read)</td>
+          <td>Daily (CRM refresh) · Real-time via Kafka</td>
+          <td>CRM customer records (LTV, segment, purchase history) · revenue data · product catalog</td>
+          <td>Audience Intel. · Campaign Opt. · Reporting Agent</td>
+          <td>Lookalike seed generation · HVC audience upload · actual vs. attributed ROAS reconciliation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SECTION 5: WORKFLOWS -->
+<section class="main-section" id="workflows">
+  <div class="section-header">
+    <div class="section-num">Section 5</div>
+    <div>
+      <h2>End-to-End Workflows</h2>
+      <p>The 4 core automation workflows — click any to expand step-by-step</p>
+    </div>
+  </div>
+
+  <div class="accordion" id="wf1">
+    <div class="accordion-header" onclick="toggleAcc('wf1')">
+      <div class="accordion-num">1</div>
+      <div class="accordion-title">
+        <strong>Campaign Management & Optimization</strong>
+        <span>Continuous 2-hr bid and budget optimization loop</span>
+      </div>
+      <div class="accordion-chevron">▼</div>
+    </div>
+    <div class="accordion-body" style="padding:24px 28px;">
+      <div class="workflow-steps">
+        <div class="workflow-step">
+          <div class="step-circle human-step">H</div>
+          <div class="step-content">
+            <h4>Human — one-time setup</h4>
+            <p>Inputs campaign objective, budget, tCPA/tROAS target, audience seeds, and landing page URL into config store (Redis). Sets guardrail thresholds.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">1</div>
+          <div class="step-content">
+            <h4>Data Sync Agent</h4>
+            <p>Every 2 hrs: pulls Google Ads + Meta performance data via Airbyte → dbt transforms → Gold layer KPIs ready.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">2</div>
+          <div class="step-content">
+            <h4>KPI Monitor Agent</h4>
+            <p>Compares actuals vs. 7-day baseline and human-set targets. Classifies anomalies. Dispatches alert events to Orchestrator.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">3</div>
+          <div class="step-content">
+            <h4>Orchestrator</h4>
+            <p>Receives alert. Routes to Campaign Opt. Agent. Checks guardrail eligibility. If within bounds → auto-execute. If above bounds → add to human queue.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">4</div>
+          <div class="step-content">
+            <h4>Campaign Optimization Agent</h4>
+            <p>Calculates optimal bid modifiers and budget reallocation. Writes changes to Google Ads API and Meta API. Logs action with rollback instructions to DataBricks.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">5</div>
+          <div class="step-content">
+            <h4>KPI Monitor Agent (next cycle)</h4>
+            <p>Validates outcome of change 2 hrs later. If CPA improved → confirms action. If CPA worsened >20% → triggers automatic rollback via Orchestrator.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle human-step">H</div>
+          <div class="step-content">
+            <h4>Human — daily 10-min review</h4>
+            <p>Reviews Slack action queue: approves/rejects actions above guardrail. Reviews bi-hourly WA report. Strategic changes actioned here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="wf2">
+    <div class="accordion-header" onclick="toggleAcc('wf2')">
+      <div class="accordion-num">2</div>
+      <div class="accordion-title">
+        <strong>AI Creative Generation & Testing</strong>
+        <span>Video + audio + image generation with 2-gate human approval</span>
+      </div>
+      <div class="accordion-chevron">▼</div>
+    </div>
+    <div class="accordion-body" style="padding:24px 28px;">
+      <div class="workflow-steps">
+        <div class="workflow-step">
+          <div class="step-circle human-step">H</div>
+          <div class="step-content">
+            <h4>Human — brief submission</h4>
+            <p>Submits creative brief via Slack form: offer, audience pain point, visual direction, format types needed, channel targets, duration.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">1</div>
+          <div class="step-content">
+            <h4>Creative Intelligence Agent — pre-scoring</h4>
+            <p>Pencil AI scores brief concept against account historical win/loss data → returns predicted CTR, CVR, and fatigue timeline. Score + enriched brief surfaced in Slack for human review.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle human-step">H</div>
+          <div class="step-content">
+            <h4>Human — brief approval (Gate 1)</h4>
+            <p>Reviews Pencil AI score and enriched brief. Actions: APPROVE / REVISE / REJECT. If score is below threshold, agent flags prominently — human must explicitly override to proceed.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">2</div>
+          <div class="step-content">
+            <h4>Creative Generation Sub-Agent — script & prompt writing</h4>
+            <p>GPT-4o writes: (a) Video script — 3 hook variants, narrative, CTA. (b) Audio ad script — 15s and 30s versions. (c) Image generation prompt — detailed visual description for each format variant.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">3</div>
+          <div class="step-content">
+            <h4>Creative Generation Sub-Agent — parallel generation</h4>
+            <p>Video: ElevenLabs → Runway ML Gen-4 → Kling AI → HeyGen → FFmpeg assembly → exported in all ratios (9:16 / 4:5 / 1:1 / 16:9). Audio: ElevenLabs + Suno AI + FFmpeg mix. Image: Midjourney → Cloudinary compositing → Bannerbear overlays.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">4</div>
+          <div class="step-content">
+            <h4>Creative Generation Sub-Agent — brand compliance check</h4>
+            <p>GPT-4o Vision reviews each generated asset: logo placement, color palette, prohibited imagery, Meta text density. Non-compliant assets auto-regenerated. Only compliant assets advance to approval queue.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle human-step">H</div>
+          <div class="step-content">
+            <h4>Human — asset approval (Gate 2)</h4>
+            <p>Slack approval message contains: preview link, generation model, Pencil AI predicted score, brand compliance status. APPROVE / REJECT / REVISE — nothing reaches platform without explicit APPROVE.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">5</div>
+          <div class="step-content">
+            <h4>Creative Intelligence Agent — launch & rotation</h4>
+            <p>Uploads approved assets to platform asset libraries. Adds to rotation pool. Thompson Sampling distributes impressions. At 95% statistical confidence → winner promoted, others deprioritised.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="wf3">
+    <div class="accordion-header" onclick="toggleAcc('wf3')">
+      <div class="accordion-num">3</div>
+      <div class="accordion-title">
+        <strong>Reporting Automation</strong>
+        <span>Bi-hourly data assembly, GPT-4o summarization, multi-channel delivery</span>
+      </div>
+      <div class="accordion-chevron">▼</div>
+    </div>
+    <div class="accordion-body" style="padding:24px 28px;">
+      <div class="workflow-steps">
+        <div class="workflow-step">
+          <div class="step-circle">1</div>
+          <div class="step-content">
+            <h4>Data Sync Agent</h4>
+            <p>Every 2 hrs: Gold layer tables refreshed with latest performance data from all platforms. Publishes "data_ready" event to Redis.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">2</div>
+          <div class="step-content">
+            <h4>KPI Monitor Agent</h4>
+            <p>Runs anomaly detection. Classifies all alerts by severity. Publishes structured alert list with root cause tags to Redis for Reporting Agent to include.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">3</div>
+          <div class="step-content">
+            <h4>Reporting Agent — data assembly</h4>
+            <p>Reads Gold KPIs + anomaly list + agent action log from last period. Computes deltas vs. targets and vs. last period. Builds structured JSON data payload for LLM.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">4</div>
+          <div class="step-content">
+            <h4>Reporting Agent — GPT-4o summarization</h4>
+            <p>GPT-4o called with structured prompt: performance data + anomalies + action log → outputs 150-word WA message + full HTML email body. Top 3 recommended human actions generated.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">5</div>
+          <div class="step-content">
+            <h4>Reporting Agent — delivery</h4>
+            <p>n8n workflow: WhatsApp Business API sends flash report. Gmail API sends HTML email. Looker Studio auto-refreshes. Slack posts pending approval queue.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion" id="wf4">
+    <div class="accordion-header" onclick="toggleAcc('wf4')">
+      <div class="accordion-num">4</div>
+      <div class="accordion-title">
+        <strong>Closed-Loop Performance Optimization</strong>
+        <span>Action → validation → rollback or confirm → pattern learning</span>
+      </div>
+      <div class="accordion-chevron">▼</div>
+    </div>
+    <div class="accordion-body" style="padding:24px 28px;">
+      <div class="workflow-steps">
+        <div class="workflow-step">
+          <div class="step-circle">1</div>
+          <div class="step-content">
+            <h4>Campaign Opt. Agent → action</h4>
+            <p>Applies bid adjustment or budget reallocation. Writes action to DataBricks audit table: {campaign_id, change_type, before_value, after_value, confidence, expected_cpa_delta, rollback_fn}.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">2</div>
+          <div class="step-content">
+            <h4>Data Sync Agent (next cycle, +2 hrs)</h4>
+            <p>Ingests updated platform performance data. dbt incremental model appends new rows to Gold layer with action timestamp as a dimension for attribution.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">3</div>
+          <div class="step-content">
+            <h4>KPI Monitor Agent — outcome validation</h4>
+            <p>Compares post-action CPA/ROAS vs. pre-action baseline for affected campaigns. Tags action as: IMPROVED / NEUTRAL / DEGRADED. Stores outcome in audit table.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">4</div>
+          <div class="step-content">
+            <h4>Orchestrator — auto-rollback or confirm</h4>
+            <p>If DEGRADED >20%: auto-rollback via platform API within same cycle. If IMPROVED or NEUTRAL: confirms action. Updates agent confidence model for that action type.</p>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-circle">5</div>
+          <div class="step-content">
+            <h4>Orchestrator — pattern learning</h4>
+            <p>Aggregates action outcomes weekly. GPT-4o identifies systematic patterns. Stores as learned rules in Redis config. Next cycle benefits from accumulated intelligence.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: TOOLS -->
+<section class="main-section" id="tools">
+  <div class="section-header">
+    <div class="section-num">Section 6</div>
+    <div>
+      <h2>Tools, Connectors & Stack</h2>
+      <p>Recommended stack for each architectural component — with rationale</p>
+    </div>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-row">
+      <div class="tool-category">Orchestration</div>
+      <div class="tool-info"><strong>LangGraph + LangChain</strong><p>Stateful multi-agent graphs with built-in tool use, memory, and human-in-the-loop checkpoints.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">AI Reasoning</div>
+      <div class="tool-info"><strong>GPT-4o (OpenAI API)</strong><p>Used by all agents for classification, summarization, brief generation, and anomaly root-cause analysis.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Protocol</div>
+      <div class="tool-info"><strong>A2A over Redis Pub/Sub</strong><p>Google's A2A spec defines a standard message envelope for agent communication.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Protocol</div>
+      <div class="tool-info"><strong>MCP (Model Context Protocol)</strong><p>Anthropic's MCP standardizes how agents call external tools (APIs, databases).</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Data Ingestion</div>
+      <div class="tool-info"><strong>Airbyte (self-hosted)</strong><p>Pre-built connectors for Google Ads, Meta, GA4, and 300+ other sources. Outputs to DataBricks Bronze.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Data Transform</div>
+      <div class="tool-info"><strong>dbt Core on DataBricks</strong><p>SQL-based transforms: Bronze → Silver (normalization) → Gold (KPI aggregates, agent-ready views).</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Data Warehouse</div>
+      <div class="tool-info"><strong>DataBricks (Delta Lake)</strong><p>Single source of truth. Handles streaming (Kafka) and batch (Airbyte). Audit log stores all agent actions.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Agent State</div>
+      <div class="tool-info"><strong>Redis</strong><p>Sub-millisecond read/write for agent state, active task queue, pending approvals, and rolling KPI windows.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Creative</div>
+      <div class="tool-info"><strong>Pencil AI</strong><p>Predicts CTR, CVR, and creative fatigue timeline before production spend is committed. API-callable.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">AI Generation</div>
+      <div class="tool-info"><strong>Runway ML Gen-4</strong><p>Best-in-class text-to-video and image-to-video for brand-consistent ad content.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">AI Generation</div>
+      <div class="tool-info"><strong>ElevenLabs</strong><p>Best-in-class AI voice synthesis with emotion and pacing control. Supports brand voice cloning.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">AI Generation</div>
+      <div class="tool-info"><strong>Suno AI</strong><p>Generates royalty-free background music matched to ad mood brief. Exports platform-compliant mix.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">AI Generation</div>
+      <div class="tool-info"><strong>Midjourney API / DALL-E 3</strong><p>Generates base creative imagery. Midjourney preferred for photorealistic ad imagery.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Measurement</div>
+      <div class="tool-info"><strong>Appsflyer</strong><p>Industry-standard MMP. Cross-channel mobile attribution, fraud protection, LTV cohorts.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Reporting</div>
+      <div class="tool-info"><strong>Looker Studio</strong><p>Free, connects directly to DataBricks Gold. Always-on live dashboard. Configures once, refreshes automatically.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Delivery</div>
+      <div class="tool-info"><strong>360dialog (WhatsApp Business API)</strong><p>Official Meta BSP. Enables two-way messaging — human can reply to approve/reject agent actions.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Human Layer</div>
+      <div class="tool-info"><strong>Slack (Bolt framework)</strong><p>Posts pending actions as interactive blocks with Approve / Reject / Modify buttons. Provides audit trail.</p></div>
+    </div>
+    <div class="tool-row">
+      <div class="tool-category">Automation</div>
+      <div class="tool-info"><strong>n8n (self-hosted)</strong><p>Low-code automation for scheduled triggers, webhook handling, and report delivery workflows.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: GUARDRAILS -->
+<section class="main-section" id="guardrails">
+  <div class="section-header">
+    <div class="section-num">Section 7</div>
+    <div>
+      <h2>Protocols, Guardrails & Safety Rules</h2>
+      <p>Standards governing agent communication, autonomy limits, and data safety</p>
+    </div>
+  </div>
+
+  <div class="guardrails-grid">
+    <div class="guardrail-card">
+      <h4>Bid Adjustments</h4>
+      <p>Maximum ±20% change per campaign per 2-hr cycle. Cumulative daily cap: ±40% from start-of-day bid.</p>
+    </div>
+    <div class="guardrail-card">
+      <h4>Budget Reallocation</h4>
+      <p>Maximum ±15% shift of any campaign's daily budget per cycle. Minimum floor budget enforced per campaign (set by human).</p>
+    </div>
+    <div class="guardrail-card">
+      <h4>Auto-Rollback Trigger</h4>
+      <p>CPA increases >20% vs. pre-action baseline in the following 2-hr cycle → automatic rollback via platform API.</p>
+    </div>
+    <div class="guardrail-card">
+      <h4>Creative Rotation</h4>
+      <p>No single creative variant can receive >70% impression share until 95% statistical confidence reached. Prevents premature concentration.</p>
+    </div>
+    <div class="guardrail-card">
+      <h4>Negative Keywords</h4>
+      <p>Auto-add only when query appears >3 times with 0 conversions and >$X spend (configurable). Brand and competitor terms always queued for human review.</p>
+    </div>
+    <div class="guardrail-card">
+      <h4>Learning Period Lock</h4>
+      <p>Zero automated structural changes during platform learning period. Agent monitors status flag; re-queues all pending changes for post-learning execution.</p>
+    </div>
+    <div class="guardrail-card">
+      <h4>AI Generation Gate</h4>
+      <p>Zero AI-generated assets (video, audio, or image) reach any platform without explicit human APPROVE in Slack. Generation runs autonomously but publication is always human-gated.</p>
+    </div>
+    <div class="guardrail-card">
+      <h4>Brand Compliance Block</h4>
+      <p>Assets failing GPT-4o Vision brand compliance check are auto-regenerated. Non-compliant assets are never surfaced to the human approval queue.</p>
+    </div>
+    <div class="guardrail-card">
+      <h4>Human-in-the-Loop Triggers</h4>
+      <p>Confidence score &lt;0.75 · Budget shift >15% · Campaign pause or creation · Bid strategy type change · Creative brief approval · Attribution model change · Any action during learning period.</p>
+    </div>
+    <div class="guardrail-card">
+      <h4>Data Security</h4>
+      <p>All platform API credentials stored in HashiCorp Vault. All PII (CRM data) processed within DataBricks — never sent to external LLM APIs. Platform API write access scoped per agent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>PM AI Automation Framework · Variable Control Matrix v4 + Agent Architecture v2 · For internal use only</span>
+  <span style="color:var(--accent)">Built with Claude</span>
+</footer>
+
+<script>
+  function toggleAcc(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  function toggleAgentCard(card) {
+    const detail = card.querySelector('.agent-detail');
+    if (detail) {
+      detail.style.display = detail.style.display === 'none' ? 'block' : 'none';
+    }
+  }
+
+  // Open first accordion by default
+  document.getElementById('acc1').classList.add('open');
+</script>
+</body>
+</html>
